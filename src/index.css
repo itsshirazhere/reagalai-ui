@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS custom properties ─────────────────────────────────────────────── */
+:root {
+  /* Light theme */
+  --bg:        #fafafa;
+  --surface:   #ffffff;
+  --surface2:  #f5f3ff;
+  --text:      #0f172a;
+  --text2:     #64748b;
+  --border:    #e2e8f0;
+  --brand:     #7c3aed;
+  --brand2:    #5b21b6;
+  --accent:    #4f46e5;
+  --accent2:   #6366f1;
+  --success:   #059669;
+  --warning:   #d97706;
+  --danger:    #dc2626;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg:        #0d0a1a;
+  --surface:   #1a1427;
+  --surface2:  #231b35;
+  --text:      #f1f5f9;
+  --text2:     #94a3b8;
+  --border:    #2d2545;
+  --brand:     #8b5cf6;
+  --brand2:    #7c3aed;
+  --accent:    #6366f1;
+  --accent2:   #818cf8;
+
+  color-scheme: dark;
+}
+
+/* ─── Base ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand); }
+
+/* ─── Shimmer animation ───────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 25%,
+    var(--surface2) 50%,
+    var(--surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* ─── Float animation ─────────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px);  }
+  50%       { transform: translateY(-20px); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-slow { animation: float 9s ease-in-out infinite; }
+.animate-float-fast { animation: float 4s ease-in-out infinite; }
+
+/* ─── Glow pulse ──────────────────────────────────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(124,58,237,0.5); }
+  50%       { box-shadow: 0 0 20px rgba(124,58,237,0.9); }
+}
+
+.animate-glow { animation: glow-pulse 2s ease-in-out infinite; }
+
+/* ─── Glass card ──────────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.dark .glass {
+  background: rgba(26,20,39,0.6);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ─── Gradient text ───────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #7c3aed 0%, #6366f1 50%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Gradient background ─────────────────────────────────────────────────── */
+.gradient-bg {
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+}
+
+/* ─── Mesh gradient ───────────────────────────────────────────────────────── */
+.mesh-bg {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(at 40% 20%, rgba(124,58,237,0.18) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(79,70,229,0.15) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(139,92,246,0.12) 0px, transparent 50%),
+    radial-gradient(at 60% 80%, rgba(99,102,241,0.10) 0px, transparent 50%);
+}
+
+/* ─── Page transition wrapper ─────────────────────────────────────────────── */
+.page-content {
+  min-height: 100vh;
+  transition: opacity 0.2s ease;
+}
+
+/* ─── Custom range slider ─────────────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--brand);
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.2);
+  transition: box-shadow 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 5px rgba(124,58,237,0.3);
+}
+
+/* ─── Terminal / log output ───────────────────────────────────────────────── */
+.log-terminal {
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  background: #0d0a1a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  overflow-y: auto;
+}
+
+.log-info    { color: #93c5fd; }
+.log-warning { color: #fbbf24; }
+.log-error   { color: #f87171; }
+.log-success { color: #34d399; }
+.log-dim     { color: #64748b; }

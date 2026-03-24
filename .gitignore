@@ -1,0 +1,27 @@
+# Internal docs (not for public consumption)
+docs/
+
+# Dependencies
+node_modules/
+
+# Build cache
+.turbo/
+
+# Test coverage
+packages/*/coverage/
+
+# Editor
+.claude/
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# Packed tarballs
+*.tgz
+
+.idea/
+
+
